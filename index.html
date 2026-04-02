@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Familien Dashboard - Kalender und Aufgaben für die ganze Familie">
+    <title>Familien Board</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=3">
+</head>
+<body>
+    <!-- Walnut Wood Background Pattern -->
+    <div class="wood-grain-overlay"></div>
+    
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header" id="app-header">
+            <div class="header-left">
+                <div class="logo-icon">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                        <path d="M16 2L20 10L28 12L22 18L24 26L16 22L8 26L10 18L4 12L12 10L16 2Z" fill="url(#star-gradient)"/>
+                        <defs>
+                            <linearGradient id="star-gradient" x1="4" y1="2" x2="28" y2="26">
+                                <stop offset="0%" stop-color="#C9A96E"/>
+                                <stop offset="100%" stop-color="#8B6914"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <div class="header-titles">
+                    <h1>Familien Board</h1>
+                    <p class="header-subtitle" id="header-date"></p>
+                </div>
+            </div>
+            <button class="settings-btn" id="settings-btn" title="Einstellungen">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                </svg>
+            </button>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Calendar Section -->
+            <section class="section calendar-section" id="calendar-section">
+                <div class="section-header">
+                    <div class="section-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                            <line x1="16" y1="2" x2="16" y2="6"/>
+                            <line x1="8" y1="2" x2="8" y2="6"/>
+                            <line x1="3" y1="10" x2="21" y2="10"/>
+                        </svg>
+                    </div>
+                    <h2>Kalender</h2>
+                    <span class="section-badge" id="calendar-badge">7 Tage</span>
+                </div>
+
+                <!-- All Days View -->
+                <div class="calendar-days-container" id="calendar-days-container">
+                    <div class="loading-spinner" id="calendar-loading">
+                        <div class="spinner"></div>
+                        <p>Kalender wird geladen...</p>
+                    </div>
+                    <div class="all-days-list" id="all-days-list"></div>
+                </div>
+            </section>
+
+            <!-- Tasks Section -->
+            <section class="section tasks-section" id="tasks-section">
+                <div class="section-header">
+                    <div class="section-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 11l3 3L22 4"/>
+                            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                        </svg>
+                    </div>
+                    <h2>Aufgaben</h2>
+                    <span class="section-badge" id="tasks-badge">0</span>
+                </div>
+
+                <div class="loading-spinner" id="tasks-loading">
+                    <div class="spinner"></div>
+                    <p>Aufgaben werden geladen...</p>
+                </div>
+
+                <div class="tasks-list" id="tasks-list"></div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>Letzte Aktualisierung: <span id="last-update">–</span></p>
+            <button class="refresh-btn" id="refresh-btn" title="Aktualisieren">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="23 4 23 10 17 10"/>
+                    <polyline points="1 20 1 14 7 14"/>
+                    <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+                </svg>
+            </button>
+        </footer>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal-overlay" id="settings-modal">
+        <div class="modal" id="settings-modal-content">
+            <div class="modal-header">
+                <h2>Einstellungen</h2>
+                <button class="modal-close" id="settings-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="settings-group">
+                    <label class="settings-label">
+                        <span class="label-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                <line x1="16" y1="2" x2="16" y2="6"/>
+                                <line x1="8" y1="2" x2="8" y2="6"/>
+                                <line x1="3" y1="10" x2="21" y2="10"/>
+                            </svg>
+                        </span>
+                        Kalender URL (iCloud .ics)
+                    </label>
+                    <input type="url" class="settings-input" id="calendar-url" placeholder="https://p123-caldav.icloud.com/published/2/..." />
+                    <p class="settings-hint">Die öffentliche iCloud Kalender-Abonnement URL (.ics Format)</p>
+                </div>
+
+                <div class="settings-group">
+                    <label class="settings-label">
+                        <span class="label-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M9 11l3 3L22 4"/>
+                                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                            </svg>
+                        </span>
+                        Aufgaben URL (CalDAV / .ics)
+                    </label>
+                    <input type="url" class="settings-input" id="tasks-url" placeholder="https://p123-caldav.icloud.com/published/2/..." />
+                    <p class="settings-hint">Die öffentliche iCloud Erinnerungen/Aufgaben URL</p>
+                </div>
+
+                <div class="settings-group">
+                    <label class="settings-label">
+                        <span class="label-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            </svg>
+                        </span>
+                        CORS Proxy URL
+                    </label>
+                    <input type="url" class="settings-input" id="cors-proxy" placeholder="https://your-worker.workers.dev/?url=" />
+                    <p class="settings-hint">Optional: CORS Proxy für den Zugriff auf iCloud Daten. Standard: allorigins.win</p>
+                </div>
+
+                <div class="settings-group">
+                    <label class="settings-label">
+                        <span class="label-icon">🔄</span>
+                        Auto-Refresh (Minuten)
+                    </label>
+                    <input type="number" class="settings-input" id="refresh-interval" min="1" max="60" value="15" />
+                    <p class="settings-hint">Wie oft die Daten automatisch aktualisiert werden sollen</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="settings-cancel">Abbrechen</button>
+                <button class="btn btn-primary" id="settings-save">Speichern</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ICAL.js Library for parsing .ics files -->
+    <script src="https://cdn.jsdelivr.net/npm/ical.js@2.2.1/dist/ical.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
